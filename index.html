@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>CID Mosquito Hunter - By Harsh</title>
+
+  <link rel="stylesheet" href="css.style.css">
+</head>
+
+<body>
+
+  <div class="game">
+
+    <header class="topbar">
+
+      <div class="logo">
+        CID
+        <small>BY HARSH</small>
+      </div>
+
+      <div class="score-box">
+        <strong id="score">0</strong>
+        <span>BEST <b id="best">0</b></span>
+      </div>
+
+      <button id="pauseBtn" class="pause">Ⅱ</button>
+
+    </header>
+
+    <main id="arena">
+
+      <div class="cid-watermark">CID</div>
+
+      <div class="mission">
+        MOSQUITO HUNTING MISSION
+      </div>
+
+      <img src="assets/mosquito.png" id="mosquito" class="mosquito" alt="Mosquito">
+
+      <svg id="aimLayer">
+        <line id="aimLine" x1="0" y1="0" x2="0" y2="0" />
+      </svg>
+
+      <!-- BED -->
+
+      <div class="bed">
+
+        <div class="headboard"></div>
+        <div class="mattress"></div>
+        <div class="pillow"></div>
+        <div class="blanket"></div>
+
+        <div class="bed-leg left-leg"></div>
+        <div class="bed-leg right-leg"></div>
+
+      </div>
+
+      <!-- STICKMAN -->
+
+      <div class="stickman">
+
+        <div class="stick-head">
+          <img src="assets/cid-face.png" alt="CID Face">
+        </div>
+
+        <div class="body-line"></div>
+
+        <div class="left-arm"></div>
+
+        <!-- MOVING RIGHT ARM + PISTOL -->
+
+        <div class="right-arm">
+
+          <div class="upper-arm"></div>
+          <div class="forearm"></div>
+          <div class="hand"></div>
+
+          <div class="pistol">
+            <div class="pistol-muzzle"></div>
+          </div>
+
+        </div>
+
+        <div class="leg leg-one"></div>
+        <div class="leg leg-two"></div>
+
+      </div>
+
+      <!-- BULLET AND FIRE -->
+
+      <div id="bullet"></div>
+      <div id="muzzleFlash"></div>
+
+      <!-- MESSAGE -->
+
+      <div id="message">READY OFFICER?</div>
+
+      <div class="level">
+        LEVEL <span id="level">1</span>
+      </div>
+
+    </main>
+
+    <!-- CONTROLS -->
+
+    <section class="controls">
+
+      <button id="shootBtn" class="shoot">
+        🎯 SHOOT
+      </button>
+
+      <select id="dialogueSelect" class="dialogue-select">
+        <option value="assets/sounds/dialogue1.mp3">Dialogue 1</option>
+        <option value="assets/sounds/dialogue2.mp3">Dialogue 2</option>
+        <option value="assets/sounds/dialogue3.mp3">Dialogue 3</option>
+        <option value="assets/sounds/dialogue4.mp3">Dialogue 4</option>
+      </select>
+
+      <button id="dialogueBtn" class="dialogue">
+        💬 SUPER DIALOGUE
+      </button>
+
+      <button id="muteBtn" class="control">
+        🔊 SOUND
+      </button>
+
+      <button id="restartBtn" class="control">
+        ↻ RESTART
+      </button>
+
+    </section>
+
+    <footer>
+      CID MOSQUITO HUNTER | DEVELOPED BY HARSH
+    </footer>
+
+  </div>
+
+  <script src="js.script.js"></script>
+
+</body>
+
+</html>

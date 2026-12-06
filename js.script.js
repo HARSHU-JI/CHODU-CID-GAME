@@ -45,41 +45,45 @@ let backgroundStarted = false;
 
 bestText.textContent = best;
 
+
 // =================================
 // AUDIO SYSTEM
 // =================================
 
-const shootAudio = new Audio("assets/sounds/shooting.mp3");
-const hitAudio = new Audio("assets/sounds/hit.mp3");
-const mosquitoAudio = new Audio("assets/sounds/mosquito.mp3");
+const shootAudio = new Audio("shooting.mp3");
+const hitAudio = new Audio("hit.mp3");
+const mosquitoAudio = new Audio("mosquito.mp3");
+
 mosquitoAudio.loop = true;
-mosquitoAudio.volume = 0.9; // 90% volume
+mosquitoAudio.volume = 0.75;
+
 const dialogueList = [
   {
     name: "Dialogue 1",
-    file: "assets/sounds/dialogue1.mp3"
+    file: "dialogue1.mp3"
   },
   {
     name: "Dialogue 2",
-    file: "assets/sounds/dialogue2.mp3"
+    file: "dialogue2.mp3"
   },
   {
     name: "Dialogue 3",
-    file: "assets/sounds/dialogue3.mp3"
+    file: "dialogue3.mp3"
   },
   {
     name: "Dialogue 4",
-    file: "assets/sounds/dialogue4.mp3"
+    file: "dialogue4.mp3"
   }
 ];
 
-let selectedDialogue = "assets/sounds/dialogue1.mp3";
+let selectedDialogue = "dialogue1.mp3";
+
 const dialogueAudio = new Audio(selectedDialogue);
-const backgroundAudio = new Audio("assets/sounds/background.mp3");
+const backgroundAudio = new Audio("background.mp3");
 
 shootAudio.volume = 0.45;
 hitAudio.volume = 0.55;
-mosquitoAudio.volume = 0.25;
+mosquitoAudio.volume = 0.75;
 dialogueAudio.volume = 0.85;
 backgroundAudio.volume = 0.18;
 
@@ -89,7 +93,7 @@ function playSound(audio) {
   if (muted) return;
 
   audio.currentTime = 0;
-  audio.play().catch(() => { });
+  audio.play().catch(() => {});
 }
 
 function startBackground() {
@@ -101,15 +105,15 @@ function startBackground() {
     backgroundStarted = false;
   });
 }
+
 function startMosquitoSound() {
   if (muted || paused || edgeHidden) return;
 
   if (mosquitoAudio.paused) {
-    mosquitoAudio.play().catch(() => { });
+    mosquitoAudio.play().catch(() => {});
   }
 }
 
-// Start music after first interaction
 document.addEventListener("pointerdown", startBackground, {
   once: true
 });

@@ -2,8 +2,8 @@
 const arena = document.getElementById("arena");
 const mosquito = document.getElementById("mosquito");
 // MOSQUITO MOVEMENT SETTINGS
-let mosquitoSpeed = 6;
-let mosquitoFastSpeed = 7;
+let mosquitoSpeed = 4;
+let mosquitoFastSpeed = 5;
 let mosquitoDelay = 700;
 
 let edgePauseUntil = 0;

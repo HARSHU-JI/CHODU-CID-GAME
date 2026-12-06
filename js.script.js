@@ -589,18 +589,67 @@ async function startSuperAttack() {
 }
 
 
+
 // =================================
-// SHOOT BUTTON
+// SHOOT BUTTON - HOLD + DRAG + RELEASE
 // =================================
 
+const shootBtn = document.getElementById("shootBtn");
+
+let shootPointerActive = false;
+let shootPointerId = null;
+
+shootBtn.addEventListener("pointerdown", e => {
+
+  if (paused || shooting || superAttackActive) return;
+
+  e.preventDefault();
+
+  shootPointerActive = true;
+  shootPointerId = e.pointerId;
+
+  shootBtn.setPointerCapture(e.pointerId);
+
+});
+
+shootBtn.addEventListener("pointermove", e => {
+
+  if (!shootPointerActive || e.pointerId !== shootPointerId) return;
+
+  e.preventDefault();
+
+  aim(e.clientX, e.clientY);
+
+});
+
+shootBtn.addEventListener("pointerup", e => {
+
+  if (!shootPointerActive || e.pointerId !== shootPointerId) return;
+
+  e.preventDefault();
+
+  shootPointerActive = false;
+  shootPointerId = null;
+
+  if (!paused && !shooting && !superAttackActive) {
+    shoot();
+  }
+
+});
+
+shootBtn.addEventListener("pointercancel", () => {
+
+  shootPointerActive = false;
+  shootPointerId = null;
+
+});
+
+// Dialogue selection
 document.getElementById("dialogueSelect")
   .addEventListener("change", event => {
     selectedDialogue = event.target.value;
     dialogueAudio.src = selectedDialogue;
   });
-
-document.getElementById("shootBtn")
-  .addEventListener("click", shoot);
 
 // =================================
 // KEYBOARD SHOOT
@@ -609,12 +658,12 @@ document.getElementById("shootBtn")
 document.addEventListener("keydown", e => {
 
   if (e.code === "Space" && !e.repeat) {
-
     e.preventDefault();
-
     shoot();
   }
+
 });
+
 
 // =================================
 // CID DIALOGUE
